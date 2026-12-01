@@ -17,6 +17,6 @@ export class NavigationService implements NavigationInterface {
         const safeParams = (params && typeof params === 'object' && !Array.isArray(params))
             ? params as  Record<string, unknown> 
             : {};
-            this.router.navigate([path], { queryParams: safeParams });
+            this.router.navigate([path], safeParams);
     }
 }

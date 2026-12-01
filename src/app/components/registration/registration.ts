@@ -11,11 +11,13 @@ import {FormGroup} from '@angular/forms';
 import { FormFieldState } from '../../interfaces/form-field-state.interface';
 import { FormField } from '../../interfaces/form-field.interface';
 import { FormManagerProviderInterface } from '../../tokens/global.token';
+import { AlertComponent } from '../../alert-component/alert';
+import { AlertData } from '../../interfaces/alert.interface';
 
 @Component({
   selector: 'app-registration',
   standalone: true,
-  imports: [DynamicForm],
+  imports: [DynamicForm, AlertComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     { provide: RegistrationProviderInterface, useClass: RegistrationService },
@@ -37,6 +39,11 @@ export class Registration implements OnInit, CustomFormInterface {
   fieldsState!: Signal<FormFieldState>[];
   // ✅ Signal combiné contenant tous les champs avec leurs états
   formFieldsState!: Signal<FormField[]>;
+
+  registrationAlert: AlertData = {
+    message: null,
+    type: 'success'
+  };
 
   /**
    * OnInit lifecycle hook
@@ -73,10 +80,17 @@ export class Registration implements OnInit, CustomFormInterface {
     const payload = this.userMapperProvider.fromForm(this.form).toPayload();
 
     //Success message send avec handleRespsonse/ Optional params
-    // Création de votre compte utilisateur avec succè
-
     this.registrationProvider.register(payload).subscribe({
-      next: () => this.handlerProvider.handleResponse(),
+      next: () => {
+        this.registrationAlert = {
+        message: 'Votre compte a été créé avec succès.',
+        type: 'success'
+        };
+
+        this.form.reset();
+
+        this.handlerProvider.handleResponse('/login', this.registrationAlert);
+      },
       error: (err) => this.handlerProvider.handleError(err, this.form)
     });
   }

@@ -1,10 +1,16 @@
+
+<app-alert-component 
+  [alert]=registrationAlert>
+</app-alert-component>
+
 <app-dynamic-form
   [form]="form"
   [formFieldsState]="formFieldsState"
   title="Registration"
   buttonLabel="Valider"
-  (submitted)="onSubmit()"
-></app-dynamic-form>
+  (submitted)="onSubmit()">
+</app-dynamic-form>
+
 
 <!--(formReady)="onFormReady($event)"-->
 

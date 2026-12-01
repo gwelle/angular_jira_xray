@@ -1,4 +1,9 @@
 
+<app-alert-component 
+  [alert]=registrationAlert
+  (dismissed)="registrationAlert.message = null">
+
+</app-alert-component>
 
 @if (activationMessage) {
   <div [ngClass]="getAlertClass(activationMessage)" class="alert mt-3">

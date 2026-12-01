@@ -1,0 +1,7 @@
+@if (alert.message) {
+  <div [ngClass]="getAlertClass()" class="alert mt-3">
+    {{ alert.message }}
+  </div>
+} @else {
+  <!-- rien à afficher si pas de message -->
+}

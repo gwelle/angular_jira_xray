@@ -2,11 +2,13 @@ import { Component, OnInit, inject } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { AlertData } from '../../interfaces/alert.interface';
+import { AlertComponent } from '../../alert-component/alert';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, AlertComponent],
   templateUrl: './login.html'
 })
 export class Login implements OnInit {
@@ -14,10 +16,16 @@ export class Login implements OnInit {
   // Define any properties or methods needed for login
   loginForm!: FormGroup;
   activationMessage: string | null = null;
+  activationType: 'success' | 'warning' | 'info' | 'secondary' | 'danger' = 'success';
   isResending = false;
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);  
+
+  registrationAlert: AlertData = {
+    message: null,
+    type: 'success'
+  };
   
 
   /*
@@ -33,6 +41,23 @@ export class Login implements OnInit {
    * @returns void
    */
   ngOnInit(): void {
+
+    const navigationState = history.state.alert;
+
+    if (navigationState) {
+      this.registrationAlert = navigationState;
+
+      // On retire l'alerte de l'état de navigation
+      const state = { ...navigationState };
+      delete state.alert;
+
+      /*
+        remplace l'état de l'entrée actuelle dans l'historique du navigateur, sans effectuer de 
+        nouvelle navigation.
+      */
+      history.replaceState(state, '');
+    }
+
     this.loginForm = this.fb.group({
       email: ['', [Validators.required]],
       password: ['', [Validators.required]],

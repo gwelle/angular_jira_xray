@@ -4,6 +4,7 @@ import { HandlerInterface } from '../interfaces/handler.interface';
 import { NavigationHandlerProviderInterface } from '../tokens/global.token';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormGroup } from '@angular/forms';
+import { AlertData } from '../interfaces/alert.interface';
 
 @Injectable({ providedIn: 'root' })
 export class RegistrationHandler implements HandlerInterface {
@@ -12,10 +13,13 @@ export class RegistrationHandler implements HandlerInterface {
 
     /**
      * Handles successful registration response.
+     * 
      * @param response 
      */
-    handleResponse(): void {
-        this.navigationHandler.navigateTo('/login');
+    handleResponse(url: string, alert?: AlertData): void {
+        this.navigationHandler.navigateTo(url, {
+            state: { alert }
+        });
     }
         
     /**
