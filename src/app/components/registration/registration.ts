@@ -42,7 +42,8 @@ export class Registration implements OnInit, CustomFormInterface {
 
   registrationAlert: AlertData = {
     message: null,
-    type: 'success'
+    type: 'success',
+    context: 'creation'
   };
 
   /**
@@ -83,8 +84,8 @@ export class Registration implements OnInit, CustomFormInterface {
     this.registrationProvider.register(payload).subscribe({
       next: () => {
         this.registrationAlert = {
-        message: 'Votre compte a été créé avec succès.',
-        type: 'success'
+          ...this.registrationAlert, // conservation des propriétés précèdeante
+        message: 'Votre compte a été créé avec succès.'
         };
 
         this.form.reset();

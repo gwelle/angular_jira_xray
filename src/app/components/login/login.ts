@@ -15,8 +15,6 @@ export class Login implements OnInit {
 
   // Define any properties or methods needed for login
   loginForm!: FormGroup;
-  activationMessage: string | null = null;
-  activationType: 'success' | 'warning' | 'info' | 'secondary' | 'danger' = 'success';
   isResending = false;
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
@@ -24,7 +22,9 @@ export class Login implements OnInit {
 
   registrationAlert: AlertData = {
     message: null,
-    type: 'success'
+    type: 'success',
+    context: 'creation',
+    isResending: false
   };
   
 
@@ -65,21 +65,37 @@ export class Login implements OnInit {
 
     // Récupération des query params après redirection ou activation
     this.route.queryParams.subscribe(params => {
-      const activated = params['activated'];
+      const activation = params['activation'];
       const error = params['error'];
       const info = params['info'];
 
-      if (activated === '1') {
-        if (info === 'already_activated') {
-          this.activationMessage = 'Votre compte est déjà activé. Vous pouvez vous connecter.';
-        } 
-        else {
-          this.activationMessage = 'Votre compte a été activé avec succès ! Vous pouvez vous connecter.';
-        }
-        this.isResending = false;
+      if (activation == 'success') {
+        this.registrationAlert.message = 'Votre compte a été activé avec succès ! Vous pouvez vous connecter.';
+        this.registrationAlert.type = 'success'
+      }
+      else if (activation === 'already_activated') {
+        this.registrationAlert.message = 'Votre compte est déjà activé. Vous pouvez vous connecter.';
+        this.registrationAlert.type = 'warning'
       } 
-      
-      else if (activated === '0') {
+      else if (activation === 'expired') {
+        this.registrationAlert.message = "Votre lien d'activation n'est plus valide. Un nouveau email vous a été renvoyé.";
+        this.registrationAlert.type = 'warning'
+      }
+      else if (activation === 'invalid') {
+        this.registrationAlert.message = "Ce lien d’activation est invalide. Veuillez demander un nouveau lien.";
+        this.registrationAlert.type = 'danger'
+        this.isResending = true;
+      }
+      else if (activation === 'many_too_requests') {
+        this.registrationAlert.message = "Vous avez atteint le nombre maximum de demandes de renvoi. Veuillez réessayer plus tard.";
+        this.registrationAlert.type = 'info'
+      }
+      else if (activation === 'error') {
+        this.registrationAlert.message = "Une erreur est survenue lors de l'activation de votre compte. Veuillez réessayer.";
+        this.registrationAlert.type = 'danger'
+      }
+       
+      /*else if (activation === '0') {
         switch (error) {
           case 'token_expired':
             this.activationMessage = "Votre lien d'activation n'est plus valide. Un nouveau email vous a été renvoyé.";
@@ -110,7 +126,7 @@ export class Login implements OnInit {
         // Cas par défaut, pas de query param "activated"
         this.activationMessage = null;
         this.isResending = false;
-      }
+      }*/
     });
   }
 

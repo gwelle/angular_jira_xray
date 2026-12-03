@@ -2,19 +2,7 @@
 <app-alert-component 
   [alert]=registrationAlert
   (dismissed)="registrationAlert.message = null">
-
 </app-alert-component>
-
-@if (activationMessage) {
-  <div [ngClass]="getAlertClass(activationMessage)" class="alert mt-3">
-    {{ activationMessage }}
-    @if (isResending) {
-      &nbsp;<a routerLink="/resend_confirmation">Cliquez ici</a>
-    }
-  </div>
-} @else {
-  <!-- rien à afficher si pas de message -->
-}
 
 <h1 class="text-center padding-top-50">Login</h1>
 

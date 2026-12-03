@@ -6,13 +6,15 @@ import { AlertData } from '../interfaces/alert.interface';
   selector: 'app-alert-component',
   imports: [CommonModule],
   standalone: true,
-  templateUrl: './alert-component.html'
+  templateUrl: './alert.html'
 })
 export class AlertComponent implements OnInit, OnDestroy {
 
   @Input() alert: AlertData = {
     message: null,
-    type: 'success'
+    type: 'success',
+    context: 'creation',
+    isResending: false
   };
 
   @Output() dismissed = new EventEmitter<void>();
