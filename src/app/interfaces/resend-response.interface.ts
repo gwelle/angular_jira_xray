@@ -1,5 +1,3 @@
 export interface ResendResponse {
-    status: 'handled' | 'resend' | 'error';
-    info?: string;
-    error?: string;
+    resend: 'handled' | 'success' | 'many_too_requests' | 'error';
 }

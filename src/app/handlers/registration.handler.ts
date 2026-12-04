@@ -17,9 +17,7 @@ export class RegistrationHandler implements HandlerInterface {
      * @param response 
      */
     handleResponse(url: string, alert?: AlertData): void {
-        this.navigationHandler.navigateTo(url, {
-            state: { alert }
-        });
+        this.navigationHandler.navigateTo(url, undefined, { alert });
     }
         
     /**

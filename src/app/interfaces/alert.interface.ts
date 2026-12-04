@@ -1,4 +1,4 @@
-export type AlertType = 'success' | 'warning' | 'info' | 'danger';
+export type AlertType = 'success' | 'warning' | 'info' | 'danger' | 'secondary';
 
 export interface AlertData {
   message: string | null;

@@ -13,10 +13,18 @@ export class NavigationService implements NavigationInterface {
      * @param path The path to navigate to
      * @param params Optional parameters to include in the navigation
      */
-    navigateTo(path: string, params?: unknown): void {
-        const safeParams = (params && typeof params === 'object' && !Array.isArray(params))
-            ? params as  Record<string, unknown> 
-            : {};
-            this.router.navigate([path], safeParams);
-    }
+    navigateTo(path: string, params?: unknown, state?: unknown): void {
+    const safeParams = (params && typeof params === 'object' && !Array.isArray(params))
+        ? params as Record<string, unknown>
+        : {};
+
+    const safeState = (state && typeof state === 'object' && !Array.isArray(state))
+        ? state as Record<string, unknown>
+        : {};
+
+    this.router.navigate([path], {
+        queryParams: safeParams,
+        state: safeState
+    });
+}
 }

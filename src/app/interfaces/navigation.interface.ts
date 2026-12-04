@@ -1,3 +1,3 @@
 export interface NavigationInterface {
-  navigateTo(path: string, params?: unknown): void;
+  navigateTo(path: string, params?: unknown, state?: unknown): void;
 }
