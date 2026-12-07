@@ -85,7 +85,7 @@ export class Registration implements OnInit, CustomFormInterface {
       next: () => {
         this.registrationAlert = {
           ...this.registrationAlert, // conservation des propriétés précèdeante
-        message: 'Votre compte a été créé avec succès.'
+          message: 'Votre compte a été créé avec succès.'
         };
 
         this.form.reset();
