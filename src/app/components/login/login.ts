@@ -79,10 +79,18 @@ export class Login implements OnInit {
         this.registrationAlert.message = "Votre lien d'activation n'est plus valide. Un nouveau email vous a été renvoyé.";
         this.registrationAlert.type = 'warning'
       }
+      else if (activation === 'replaced') {
+        this.registrationAlert.message = "Votre lien d'activation a déjà été remplacé. Veuillez utiliser le dernier lien reçu par email.";
+        this.registrationAlert.type = 'info';
+      }
       else if (activation === 'invalid') {
         this.registrationAlert.message = "Ce lien d’activation est invalide. Veuillez demander un nouveau lien.";
         this.registrationAlert.type = 'danger'
         this.registrationAlert.isResending = true;
+      }
+      else if(activation === 'missing_active_token') {
+        this.registrationAlert.message = "Nous n'avons pas pu activer votre compte. Veuillez contacter notre support.";
+        this.registrationAlert.type = 'danger';
       }
       else if (activation === 'many_too_requests' || resend === 'many_too_requests') {
         this.registrationAlert.message = "Vous avez atteint le nombre maximum de demandes de renvoi. Veuillez réessayer plus tard.";
