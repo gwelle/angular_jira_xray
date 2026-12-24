@@ -1,9 +1,9 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../environments/environment';
 import { ResendResponse } from '../interfaces/resend-response.interface';
 import { ResendConfirmationEmailInterface } from '../interfaces/resend-confirmation-email.interface';
+import config from '../../assets/config/config.local.json';
 
 @Injectable({
   providedIn: 'root'
@@ -16,7 +16,7 @@ export class ResendConfirmationEmailService implements ResendConfirmationEmailIn
 
   constructor() {
     // Initialize the API URL from environment variables
-    this.apiUrl = environment.API_URL;
+    this.apiUrl = config.API_URL;
   }
 
   /**

@@ -49,6 +49,17 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "e2e": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/assets/config/config.local.json",
+                  "with": "src/assets/config/config.e2e.json"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -61,6 +72,9 @@
             },
             "development": {
               "buildTarget": "angular_jira_xray:build:development"
+            },
+            "e2e": {
+              "buildTarget": "angular_jira_xray:build:e2e"
             }
           },
           "defaultConfiguration": "development"

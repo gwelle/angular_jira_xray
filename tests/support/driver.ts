@@ -13,7 +13,6 @@ type DriverConfig = {
 
 /**
  * Helper function to build a WebDriver instance with specified options
- * @param {string} browser - The name of the browser to use (e.g., 'chrome')
  * @returns {Promise<WebDriver>} A promise that resolves with the WebDriver instance
  */
 export async function buildDriver({
@@ -24,8 +23,8 @@ export async function buildDriver({
     customOptions 
 }: DriverConfig): Promise<WebDriver> {
     const options = new Options();
-    options.setPageLoadStrategy(pageLoadStrategy ?? 'eager');
-    options.setAcceptInsecureCerts(insecureCerts ?? true);
+    options.setPageLoadStrategy(pageLoadStrategy);
+    options.setAcceptInsecureCerts(insecureCerts);
     if (headless) {
         options.addArguments('--headless=new');
     }
@@ -41,11 +40,12 @@ export async function buildDriver({
 }
 
 /**
- * Helper function to quit the WebDriver instance
+ * Helper function to quit the WebDriver instance and reset the driver variable
  * @returns {Promise<void>} A promise that resolves when the WebDriver is quit
  */
 export async function quitDriver(): Promise<void> {  
     if (driver) {
         await driver.quit();
+        driver = undefined as unknown as WebDriver; // Reset the driver variable after quitting
     }
 }

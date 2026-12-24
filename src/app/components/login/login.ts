@@ -3,7 +3,7 @@ import { FormGroup, FormBuilder, Validators, ReactiveFormsModule } from '@angula
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AlertData } from '../../interfaces/alert.interface';
-import { AlertComponent } from '../../alert-component/alert';
+import { AlertComponent } from '../alert-component/alert';
 
 @Component({
   selector: 'app-login',

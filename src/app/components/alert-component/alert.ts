@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, Output, OnInit, OnDestroy, EventEmitter } from '@angular/core';
-import { AlertData } from '../interfaces/alert.interface';
+import { AlertData } from '../../interfaces/alert.interface';
 
 @Component({
   selector: 'app-alert-component',

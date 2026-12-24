@@ -11,7 +11,7 @@ import {FormGroup} from '@angular/forms';
 import { FormFieldState } from '../../interfaces/form-field-state.interface';
 import { FormField } from '../../interfaces/form-field.interface';
 import { FormManagerProviderInterface } from '../../tokens/global.token';
-import { AlertComponent } from '../../alert-component/alert';
+import { AlertComponent } from '../alert-component/alert';
 import { AlertData } from '../../interfaces/alert.interface';
 
 @Component({

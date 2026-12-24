@@ -3,7 +3,8 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { UserPayload } from '../interfaces/user-payload.interface';
 import { RegistrationInterface } from '../interfaces/registration.interface';
-import { environment } from '../../environments/environment';
+import config from '../../assets/config/config.local.json';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -15,7 +16,7 @@ export class RegistrationService implements RegistrationInterface {
 
   constructor() {
     // Initialize the API URL from environment variables
-    this.apiUrl = environment.API_URL;
+    this.apiUrl = config.API_URL;
   }
 
   /**

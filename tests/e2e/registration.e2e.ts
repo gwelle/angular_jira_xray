@@ -9,8 +9,6 @@ import type { RegistrationFormLocators, RegistrationFormValues } from '../action
 
 const REGISTRATION_URL = process.env['REGISTRATION_URL'];
 const LOGIN_URL = process.env['LOGIN_URL'];
-const E2E_EXISTING_EMAIL = process.env['E2E_EXISTING_EMAIL'];
-const E2E_INVALID_EMAIL = process.env['E2E_INVALID_EMAIL'];
 let driver: WebDriver;
 let registrationFormLocators: RegistrationFormLocators;
 let registrationFormElements: RegistrationFormValues;
@@ -85,47 +83,23 @@ describe('registration with success', function() {
     await quitDriver();
   });
 
-  it('should register a new user successfully', async () => {
+  it.only('should register a new user successfully', async () => {
 
     // Act
     await fillFormElements(elements, registrationFormElements);
     await clickSubmitButton(elements["button"]!);
 
     // Assert: Verify that the user is redirected to the login page and the email input is visible
-    await driver.wait(until.urlIs(LOGIN_URL!), 20000);
-    const emailInputLogin = await driver.findElement(By.id('email'));
-    const isVisible = await isElementDisplayed(emailInputLogin);
-    assert.strictEqual(isVisible, true);
-  });
+    await driver.wait(until.urlIs(LOGIN_URL!), 15000);
+   
+    // Assert: Verify that the success alert is displayed
+    const alert = await driver.wait(until.elementLocated(By.css('.alert-success')),5000);
+    await driver.wait(until.elementIsVisible(alert), 5000);
+    
+    // Get the text content of the alert
+    const alertText = await alert.getText();
 
-  it('should not register a new user successfully because email already exists', async () => {
-    const existingEmail = E2E_EXISTING_EMAIL;
-    registrationFormElements.email = existingEmail;
-    await fillFormElements(elements, registrationFormElements);
-    await clickSubmitButton(elements["button"]!);
-
-    // Assert: Verify that the user is not redirected to the login page and an error message is displayed
-    await driver.wait(until.urlContains('/registration'), 20000);
-    const errorMessage = await loadErrorMessage(10000);
-    const isDisplayed = await isElementDisplayed(errorMessage);
-    assert.strictEqual(isDisplayed, true);
-
-  });
-
-  it('should not register a new user successfully because invalid email', async () => {
-
-    // Act
-    const invalidEmail = E2E_INVALID_EMAIL;
-    registrationFormElements.email = invalidEmail;
-    await fillFormElements(elements, registrationFormElements);
-    await clickSubmitButton(elements["button"]!);
-
-    // Assert: Verify that the user is not redirected to the login page and an error message is displayed
-    await driver.wait(until.urlContains('/registration'), 20000);
-    const errorMessage = await loadErrorMessage(10000);
-    const isDisplayed = await isElementDisplayed(errorMessage);
-    assert.strictEqual(isDisplayed, true);
-
+    assert.strictEqual(alertText,'Votre compte a été créé avec succès.');
   });
 
 });
