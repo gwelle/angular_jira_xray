@@ -7,6 +7,8 @@ import { buildDriver, quitDriver } from '../support/driver.ts';
 import { openRegistrationPage, loadFormElements, fillFormElements, clickSubmitButton} from '../actions/registration.action.ts';
 import type { RegistrationFormLocators, RegistrationFormValues } from '../actions/registration.action.ts';
 
+import { performance } from 'node:perf_hooks';
+
 const REGISTRATION_URL = process.env['REGISTRATION_URL'];
 const LOGIN_URL = process.env['LOGIN_URL'];
 let driver: WebDriver;
@@ -14,6 +16,9 @@ let registrationFormLocators: RegistrationFormLocators;
 let registrationFormElements: RegistrationFormValues;
 
 let elements : Record<string, WebElement> = {};
+let start: number;
+let end: number;
+
 /**
  * Helper function to set up the WebDriver and environment variables
  * @returns {Promise<void>} A promise that resolves when the setup is complete
@@ -35,14 +40,6 @@ async function isElementDisplayed(element: WebElement): Promise<boolean> {
   return isDisplayed;
 }
 
-/**
- * Helper function to load the error message element
- * @param time The maximum time to wait for the element to be located
- * @returns A promise that resolves to the located WebElement
- */
-async function loadErrorMessage(time: number): Promise<WebElement> {
-  return await driver.wait(until.elementLocated(By.css('.invalid-feedback')), time);
-}
 
 describe('registration with success', function() {
 
@@ -69,9 +66,20 @@ describe('registration with success', function() {
   });
 
   beforeEach(async () => {
+    start = performance.now();
     driver = await buildDriver({browser: 'chrome', headless: false});
+    end = performance.now();
+    console.log(`1 - Initialisation du navigateur : ${(end - start).toFixed(2)} ms`);
+
+    start = performance.now();
     await openRegistrationPage(driver, REGISTRATION_URL!);
+    end = performance.now();
+    console.log(`2 - Ouverture de la page : ${(end - start).toFixed(2)} ms`);
+
+    start = performance.now();
     elements = await loadFormElements(driver, registrationFormLocators, 20000);    
+    end = performance.now();
+    console.log(`3 - Récupération des éléments : ${(end - start).toFixed(2)} ms`);
   });
 
   afterEach(async () => {
@@ -83,23 +91,36 @@ describe('registration with success', function() {
     await quitDriver();
   });
 
-  it.only('should register a new user successfully', async () => {
+  it('should register a new user successfully', async () => {
 
+    start = performance.now();
     // Act
     await fillFormElements(elements, registrationFormElements);
-    await clickSubmitButton(elements["button"]!);
+    end = performance.now();
+    console.log(`4 - Remplissage : ${(end - start).toFixed(2)} ms`);
 
+    start = performance.now();
+    await clickSubmitButton(elements["button"]!);
+    end = performance.now();
+    console.log(`5a - Clic sur le bouton : ${(end - start).toFixed(2)} ms`);
+
+    start = performance.now();
     // Assert: Verify that the user is redirected to the login page and the email input is visible
     await driver.wait(until.urlIs(LOGIN_URL!), 15000);
-   
+    end = performance.now();
+    console.log(`5b - Attente de redirection : ${(end - start).toFixed(2)} ms`);
+
+    start = performance.now();
     // Assert: Verify that the success alert is displayed
     const alert = await driver.wait(until.elementLocated(By.css('.alert-success')),5000);
     await driver.wait(until.elementIsVisible(alert), 5000);
     
     // Get the text content of the alert
     const alertText = await alert.getText();
+    end = performance.now();
+    console.log(`6 - Confirmation : ${(end - start).toFixed(2)} ms`);
 
-    assert.strictEqual(alertText,'Votre compte a été créé avec succès.');
+    assert.strictEqual(alertText.trim(),'Votre compte a été créé avec succès.');
   });
 
 });

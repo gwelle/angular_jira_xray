@@ -1,10 +1,12 @@
 import { Builder, WebDriver } from 'selenium-webdriver';
-import { Options } from 'selenium-webdriver/chrome.js';
+import { Options as ChromeOptions } from 'selenium-webdriver/chrome.js';
+import { Options as FirefoxOptions } from 'selenium-webdriver/firefox.js';
+import { Options as SafariOptions } from 'selenium-webdriver/safari.js';
 
 let driver: WebDriver;
 
 type DriverConfig = {
-  browser: string;
+  browser: 'chrome' | 'firefox' | 'safari';
   headless?: boolean;
   insecureCerts?: boolean;
   pageLoadStrategy?: 'normal' | 'eager' | 'none';
@@ -13,6 +15,7 @@ type DriverConfig = {
 
 /**
  * Helper function to build a WebDriver instance with specified options
+ * @param {DriverConfig} config The configuration object for the WebDriver instance
  * @returns {Promise<WebDriver>} A promise that resolves with the WebDriver instance
  */
 export async function buildDriver({
@@ -20,23 +23,77 @@ export async function buildDriver({
     headless = true,
     insecureCerts = true,
     pageLoadStrategy = 'eager',
-    customOptions 
+    customOptions = []
 }: DriverConfig): Promise<WebDriver> {
-    const options = new Options();
-    options.setPageLoadStrategy(pageLoadStrategy);
-    options.setAcceptInsecureCerts(insecureCerts);
-    if (headless) {
+
+    const builder = new Builder().forBrowser(browser);
+
+    switch (browser) {
+
+    case 'chrome': {
+      const options = new ChromeOptions();
+
+      options.setPageLoadStrategy(pageLoadStrategy);
+      options.setAcceptInsecureCerts(insecureCerts);
+
+      if (headless) {
         options.addArguments('--headless=new');
-    }
-    if (customOptions) {
+      }
+
+      if (customOptions.length > 0) {
         options.addArguments(...customOptions);
-    }
-    
-    driver = await new Builder()    
-        .forBrowser(browser)
+      }
+
+      return builder
         .setChromeOptions(options)
         .build();
-    return driver;
+    }
+
+    case 'firefox': {
+      const options = new FirefoxOptions();
+
+      options.setPageLoadStrategy(pageLoadStrategy);
+      options.setAcceptInsecureCerts(insecureCerts);
+
+      if (headless) {
+        options.addArguments('-headless');
+      }
+
+      if (customOptions.length > 0) {
+        options.addArguments(...customOptions);
+      }
+
+      return builder
+        .setFirefoxOptions(options)
+        .build();
+    }
+
+    case 'safari': {
+      if (headless) {
+        throw new Error(
+          'Safari does not support headless mode through this configuration.'
+        );
+      }
+
+      if (customOptions.length > 0) {
+        throw new Error(
+          'Custom browser arguments are not supported for Safari here.'
+        );
+      }
+
+      const options = new SafariOptions();
+
+      options.setPageLoadStrategy(pageLoadStrategy);
+      options.setAcceptInsecureCerts(insecureCerts);
+
+      return builder
+        .setSafariOptions(options)
+        .build();
+    }
+
+    default:
+      throw new Error(`Unsupported browser: ${browser}`);
+  }
 }
 
 /**
