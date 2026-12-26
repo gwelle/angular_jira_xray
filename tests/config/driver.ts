@@ -97,7 +97,7 @@ export async function buildDriver({
 }
 
 /**
- * Helper function to quit the WebDriver instance and reset the driver variable
+ * Quits the WebDriver instance if it exists and resets the driver variable
  * @returns {Promise<void>} A promise that resolves when the WebDriver is quit
  */
 export async function quitDriver(): Promise<void> {  

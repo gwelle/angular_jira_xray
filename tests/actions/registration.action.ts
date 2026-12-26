@@ -75,6 +75,12 @@ export async function loadFormElements(driver: WebDriver, locators: Registration
   return elements;
 }
 
+/**
+ * Helper function to fill out multiple form elements with the provided values
+ * @param elements - An object containing the WebElement instances for the form elements
+ * @param values - An object containing the values to be entered into the form elements
+ * @returns {Promise<Record<string, string>>} A promise that resolves to an object containing the entered values
+ */
 export async function fillFormElements(elements: Record<string, WebElement>, values: RegistrationFormValues) : Promise<Record<string, string>> {
 
   const data: Record<string, string> = {};
