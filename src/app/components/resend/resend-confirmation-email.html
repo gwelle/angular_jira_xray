@@ -1,9 +1,21 @@
-<h1 class="text-center padding-top-50">Resend Confirmation Email</h1>
 
-<form [formGroup]="form" (ngSubmit)="onSubmit()">
+<app-dynamic-form
+  [form]="form"
+  [formFieldsState]="formFieldsState"
+  title="Resend Confirmation Email"
+  buttonLabel="Valider"
+  (submitted)="onSubmit()">
+</app-dynamic-form>
 
-    <label for="email">Email</label>
-    <input type="email" id="email" formControlName="email">
+@let emailControl = form.controls['email'];
 
-    <button type="submit" class="btn btn-primary">Valider</button>
-</form>
+<div class="text-center mt-2">
+  @if (emailControl.touched && emailControl.hasError('required')) {
+    <span class="text-danger">L'adresse email est obligatoire.</span>
+  }
+
+  @if (emailControl.touched && emailControl.hasError('pattern')) {
+    <span class="text-danger">L'adresse email n'est pas valide.</span>
+  }
+</div>
+
